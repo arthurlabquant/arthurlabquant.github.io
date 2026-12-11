@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_kst": "2026-12-11 20:55 KST",
+  "updated_at_kst": "2026-12-11 20:57 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
@@ -16,10 +16,10 @@
       "SOXL",
       "TQQQ"
     ],
-    "order_count": 0,
-    "seals_total": 0,
-    "seals_confirmed": 0,
-    "seals_pending": 0
+    "order_count": 4,
+    "seals_total": 20,
+    "seals_confirmed": 17,
+    "seals_pending": 3
   },
   "daily": [
     {
@@ -34,6 +34,58 @@
       "order_count": 0
     },
     {
+      "date": "2026-12-03",
+      "day_num": 2,
+      "equity_usd": 10000.69,
+      "ret_post_pct": 0.01,
+      "ret_pre_pct": 0.01,
+      "dd_pct": 0.0,
+      "cum_rp_usd": 0.0,
+      "holdings": [],
+      "order_count": 2
+    },
+    {
+      "date": "2026-12-07",
+      "day_num": 6,
+      "equity_usd": 10004.13,
+      "ret_post_pct": 0.04,
+      "ret_pre_pct": 0.0,
+      "dd_pct": 0.0,
+      "cum_rp_usd": 4.0,
+      "holdings": [
+        "SOXL",
+        "TQQQ"
+      ],
+      "order_count": 2
+    },
+    {
+      "date": "2026-12-08",
+      "day_num": 7,
+      "equity_usd": 10012.0,
+      "ret_post_pct": 0.12,
+      "ret_pre_pct": 0.08,
+      "dd_pct": 0.0,
+      "cum_rp_usd": 4.0,
+      "holdings": [
+        "SOXL",
+        "TQQQ"
+      ],
+      "order_count": 4
+    },
+    {
+      "date": "2026-12-09",
+      "day_num": 8,
+      "equity_usd": 10108.0,
+      "ret_post_pct": 1.08,
+      "ret_pre_pct": 1.03,
+      "dd_pct": 0.0,
+      "cum_rp_usd": 5.0,
+      "holdings": [
+        "SOXL"
+      ],
+      "order_count": 3
+    },
+    {
       "date": "2026-12-10",
       "day_num": 9,
       "equity_usd": 10109.06,
@@ -45,7 +97,7 @@
         "SOXL",
         "TQQQ"
       ],
-      "order_count": 0
+      "order_count": 2
     }
   ],
   "monthly": [
@@ -58,5 +110,126 @@
       "end_equity_usd": 10109.06
     }
   ],
-  "seals": []
+  "seals": [
+    {
+      "date": "2026-12-11",
+      "kind": "orders",
+      "sha256": "b3191634e65df714b17266d74459889e8d2f79ab2127eb4d05b96032a7293346",
+      "status": "PENDING"
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "capture",
+      "sha256": "c1f9a88aec1bfc3c68efd1886777cf003b37082aabe7d6ccee73ec738c4f6c79",
+      "status": "PENDING"
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "capture",
+      "sha256": "2cd3d41727ce40a7da1d521f472dba1693a6de577ac8f14ed6a2e33969ac2bd7",
+      "status": "PENDING"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "result",
+      "sha256": "fc0475769a6cd0528ae401a15c0fd1d295485110e5aa8c22ac946eb5e30e170f",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "orders",
+      "sha256": "4f5d32fac1f4ef009e77e48e72ae4dd650c116f28302fc9a6d121e99b1c2a612",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "capture",
+      "sha256": "a94ee2e5fa31a01bc9f8ffe213900f68cadebd1362e70db7042394e399c3a6d1",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "result",
+      "sha256": "140989d5a4c175cce9c11ba831286b28f74973b70c4e788f62dea11fcf4b85f5",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "orders",
+      "sha256": "9cbb08593617acae2efe3755ccaa2c9f45dbc166c3f6f53da59b04f35d316d1f",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "capture",
+      "sha256": "3afc5c9c0abdbdac4ea16ed2083edf8f611cf327146042aeaf8a85dc74b39f4c",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "result",
+      "sha256": "4f0719cedfb9df507d470e7d031b9615b2d4dcee5919bc53768b396f5c84410f",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "orders",
+      "sha256": "733ef6b377d5445f4cd402b39eee53949439df731ecf23b4b76963054c165201",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "capture",
+      "sha256": "9385a4a752b0ea2daeee5b5c725ec26b233ec88e6e22568522a1345cd15c98ed",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "result",
+      "sha256": "b9a67b336fa744588d8d99ce2cd00f39e9e414d4a21d944970786ce409fe0ea2",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "orders",
+      "sha256": "91d670d4274dc5e6e26218cf8b71ca2afb3b1ab4e09d3008e093cf322cffc742",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "capture",
+      "sha256": "bebab3a8c66b1d46db9b97d127b04af8030d2b979919f8f3978ee0ae82fbcbc9",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "capture",
+      "sha256": "daa658658b2732c98dd147570d3456ef66740e5098ddb640beef7bea9a1e4ef7",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "capture",
+      "sha256": "999663a7d2afbbe1ba1bd4b10bd9b4f39460f37ad43d5010814e26bdfcfec135",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "result",
+      "sha256": "ed7e201433819c6ec927df8e3e6cfbe2c76bd5dc873d950b20c4038a576065df",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "orders",
+      "sha256": "8ed1b8031ed1285cfff47b81f8c6395d1970f0e6e4fa96598e9a463b5e546ab0",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "capture",
+      "sha256": "f2ba788d2d4a84ae7895b3453d68d010121c8d0df554d89a313d779385035607",
+      "status": "CONFIRMED"
+    }
+  ]
 }
