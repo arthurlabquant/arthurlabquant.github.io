@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>야간비행 실계좌 성적표 · 예술이야연구소</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --pos: #059669;
+    --pos-bg: #ecfdf5;
+    --neg: #dc2626;
+    --neg-bg: #fef2f2;
+    --accent: #0f172a;
+    --naver: #03c75a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px 12px 36px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+  }
+  .top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    color: #e2e8f0;
+    white-space: nowrap;
+  }
+  .meta { margin-top: 8px; font-size: 12px; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .grid4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 640px) {
+    .grid4 { grid-template-columns: repeat(4, 1fr); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .k-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .k-val { font-size: 22px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+  .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .pos { color: var(--pos); }
+  .neg { color: var(--neg); }
+
+  .strip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    font-size: 13px;
+  }
+  .strip-item { display: flex; align-items: center; gap: 6px; }
+  .strip-label { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .ticker {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #eef2ff;
+    color: #3730a3;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .ticker.cash { background: #f3f4f6; color: #4b5563; }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 14px;
+    margin-bottom: 14px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .panel-title { font-size: 15px; font-weight: 800; margin: 0; }
+  .filters { display: flex; gap: 5px; flex-wrap: wrap; }
+  .fbtn {
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    color: #374151;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .fbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chart-box { position: relative; width: 100%; height: 240px; }
+  .chart-box.dd { height: 150px; margin-top: 12px; }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: center; min-width: 580px; }
+  th, td { border: 1px solid var(--border); padding: 7px 5px; }
+  th { background: #f8fafc; color: #334155; font-weight: 700; }
+  td.yr { font-weight: 800; background: #f8fafc; color: #111827; }
+  td.cell-pos { background: var(--pos-bg); color: var(--pos); font-weight: 700; }
+  td.cell-neg { background: var(--neg-bg); color: var(--neg); font-weight: 700; }
+  td.cell-zero { color: var(--muted); }
+
+  .seal-list { display: flex; flex-direction: column; gap: 8px; }
+  .seal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fafafa;
+    font-size: 12.5px;
+    flex-wrap: wrap;
+  }
+  .seal-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .kind-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .hash-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #1f2937;
+    cursor: pointer;
+    text-decoration: underline dotted #9ca3af;
+  }
+  .badge-ok {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: var(--pos-bg); color: var(--pos); border: 1px solid #a7f3d0;
+  }
+  .badge-wait {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: #fffbeb; color: #b45309; border: 1px solid #fde68a;
+  }
+
+  footer {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 14px;
+    font-size: 12.5px;
+    color: #4b5563;
+  }
+  .disclaimer-title { font-weight: 800; color: #1f2937; margin-bottom: 4px; }
+  .blog-link {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--naver);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 10px 16px;
+    border-radius: 10px;
+  }
+  .err-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <h1>야간비행 실계좌 성적표</h1>
+      <span class="pill">읽기 전용 · 100% 자동 갱신</span>
+    </div>
+    <div class="meta">
+      <span id="meta-base">기준일: -</span>
+      <span id="meta-updated">갱신: -</span>
+      <span id="meta-seed">출발 원금: $10,000</span>
+    </div>
+  </header>
+
+  <div id="err" class="err-box"></div>
+
+  <section class="grid4" aria-label="핵심 요약">
+    <div class="card">
+      <div class="k-label">누적 수익률 (RP 포함)</div>
+      <div class="k-val" id="k-ret">-</div>
+      <div class="k-sub" id="k-ret-pre">순수 매매: -</div>
+    </div>
+    <div class="card">
+      <div class="k-label">최대 낙폭 (MDD)</div>
+      <div class="k-val" id="k-mdd">-</div>
+      <div class="k-sub" id="k-dd">현재 낙폭: -</div>
+    </div>
+    <div class="card">
+      <div class="k-label">운항 일수</div>
+      <div class="k-val" id="k-days">-</div>
+      <div class="k-sub" id="k-start">시작일: -</div>
+    </div>
+    <div class="card">
+      <div class="k-label">비트코인 봉인 확정</div>
+      <div class="k-val pos" id="k-seals">-</div>
+      <div class="k-sub" id="k-seals-sub">전체 봉인: -</div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="현재 계좌 요약">
+    <div class="strip-item"><span class="strip-label">총 평가액</span><strong id="s-eq">-</strong></div>
+    <div class="strip-item"><span class="strip-label">누적 외화RP 이자</span><strong id="s-rp">-</strong></div>
+    <div class="strip-item"><span class="strip-label">최근 예약주문</span><strong id="s-ord">-</strong></div>
+    <div class="strip-item"><span class="strip-label">보유 종목</span><span id="s-hold">-</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">누적 수익률 &amp; 낙폭(DD) 추이</h2>
+      <div class="filters" id="range-filters">
+        <button class="fbtn active" data-range="ALL">전체</button>
+        <button class="fbtn" data-range="1M">1개월</button>
+        <button class="fbtn" data-range="3M">3개월</button>
+        <button class="fbtn" data-range="1Y">1년</button>
+        <button class="fbtn" data-range="YTD">올해</button>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="retChart"></canvas></div>
+    <div class="chart-box dd"><canvas id="ddChart"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">연도 × 월별 수익률 (%)</h2>
+      <span style="font-size:12px;color:#6b7280;">외화RP 포함 마감 정산 기준</span>
+    </div>
+    <div class="table-wrap" id="heatmap-wrap"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">최근 비트코인 시간도장(OTS) 봉인 기록</h2>
+      <span style="font-size:12px;color:#6b7280;">해시 클릭 시 전체 SHA-256 복사</span>
+    </div>
+    <div class="seal-list" id="seal-list"></div>
+  </section>
+
+  <footer>
+    <div class="disclaimer-title">개인 기록 안내 및 유의사항</div>
+    <div>
+      이 페이지는 내가 직접 굴리는 미국 ETF 자동매매 실계좌의 마감 정산 요약을 기록해 두는 개인 성적표다.
+      개인 기록 요약용으로 세부 주문가·수량·평단가는 생략하며, 특정 종목이나 전략에 대한 매수·매도 권유가 아니다.
+      레버리지 ETF는 원금 손실 위험이 있으며 과거 기록이 미래 수익을 보장하지 않는다. 모든 투자 판단과 책임은 본인에게 있다.
+    </div>
+    <a class="blog-link" href="https://blog.naver.com/arthurlab" target="_blank" rel="noopener noreferrer">
+      예술이야연구소 블로그로 돌아가기 →
+    </a>
+  </footer>
+</div>
+
+<script>
+let STATS = null;
+let retChart = null;
+let ddChart = null;
+
+function fmtPct(v) {
+  const n = Number(v || 0);
+  return (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
+}
+function fmtUsd(v) {
+  return "$" + Number(v || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function kindLabel(k) {
+  const m = { orders: "주문표", result: "마감정산", capture: "잔고캡처", monthly: "월말PDF" };
+  return m[k] || k;
+}
+
+function filterDaily(daily, range) {
+  if (!daily.length || range === "ALL") return daily;
+  const lastDate = new Date(daily[daily.length - 1].date + "T00:00:00");
+  let cutoff = new Date(lastDate);
+  if (range === "1M") cutoff.setMonth(cutoff.getMonth() - 1);
+  else if (range === "3M") cutoff.setMonth(cutoff.getMonth() - 3);
+  else if (range === "1Y") cutoff.setFullYear(cutoff.getFullYear() - 1);
+  else if (range === "YTD") cutoff = new Date(lastDate.getFullYear(), 0, 1);
+  const out = daily.filter(d => new Date(d.date + "T00:00:00") >= cutoff);
+  return out.length >= 2 ? out : daily;
+}
+
+function renderCharts(range) {
+  const rows = filterDaily(STATS.daily || [], range);
+  const labels = rows.map(r => r.date.slice(2));
+  const retPost = rows.map(r => r.ret_post_pct);
+  const retPre = rows.map(r => r.ret_pre_pct);
+  const dd = rows.map(r => r.dd_pct);
+
+  if (retChart) retChart.destroy();
+  if (ddChart) ddChart.destroy();
+
+  retChart = new Chart(document.getElementById("retChart"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: "RP 포함 수익률 (%)", data: retPost, borderColor: "#059669", backgroundColor: "rgba(5,150,105,0.10)", fill: true, tension: 0.25, pointRadius: rows.length > 40 ? 0 : 3, borderWidth: 2.2 },
+        { label: "순수 매매 수익률 (%)", data: retPre, borderColor: "#64748b", borderDash: [4, 4], fill: false, tension: 0.25, pointRadius: 0, borderWidth: 1.6 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: {
+        x: { ticks: { maxTicksLimit: 7, font: { size: 11 } }, grid: { display: false } },
+        y: { ticks: { callback: v => v + "%", font: { size: 11 } } }
+      }
+    }
+  });
+
+  ddChart = new Chart(document.getElementById("ddChart"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: "고점 대비 낙폭 DD (%)", data: dd, borderColor: "#dc2626", backgroundColor: "rgba(220,38,38,0.12)", fill: true, tension: 0.2, pointRadius: rows.length > 40 ? 0 : 2.5, borderWidth: 1.8 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: {
+        x: { ticks: { maxTicksLimit: 7, font: { size: 11 } }, grid: { display: false } },
+        y: { max: 0, ticks: { callback: v => v + "%", font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+function renderHeatmap(monthly) {
+  const byYear = {};
+  for (const m of (monthly || [])) {
+    if (!byYear[m.year]) byYear[m.year] = {};
+    byYear[m.year][m.month] = m.ret_post_pct;
+  }
+  const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
+  let html = "<table><tbody><tr><th>연도</th>";
+  for (let i = 1; i <= 12; i++) html += `<th>${i}월</th>`;
+  html += "<th>연간</th></tr>";
+  for (const yr of years) {
+    html += `<tr><td class="yr">${yr}</td>`;
+    let nav = 1.0;
+    for (let i = 1; i <= 12; i++) {
+      const v = byYear[yr][i];
+      if (v === undefined) {
+        html += `<td class="cell-zero">-</td>`;
+      } else {
+        nav *= (1 + v / 100);
+        const cls = v > 0 ? "cell-pos" : (v < 0 ? "cell-neg" : "cell-zero");
+        html += `<td class="${cls}">${fmtPct(v)}</td>`;
+      }
+    }
+    const ytd = (nav - 1) * 100;
+    const ycls = ytd > 0 ? "cell-pos" : (ytd < 0 ? "cell-neg" : "cell-zero");
+    html += `<td class="${ycls}">${fmtPct(ytd)}</td></tr>`;
+  }
+  html += "</tbody></table>";
+  document.getElementById("heatmap-wrap").innerHTML = html;
+}
+
+function renderSeals(seals) {
+  const box = document.getElementById("seal-list");
+  if (!seals || !seals.length) {
+    box.innerHTML = `<div style="font-size:13px;color:#6b7280;">아직 표시할 봉인 기록이 없습니다.</div>`;
+    return;
+  }
+  box.innerHTML = seals.slice(0, 20).map(s => {
+    const ok = s.status === "CONFIRMED";
+    const badge = ok
+      ? `<span class="badge-ok">✅ CONFIRMED</span>`
+      : `<span class="badge-wait">⏳ PENDING</span>`;
+    return `
+      <div class="seal-row">
+        <div class="seal-left">
+          <strong>${s.date}</strong>
+          <span class="kind-tag">${kindLabel(s.kind)}</span>
+          <span class="hash-code" title="클릭해 전체 SHA-256 복사" onclick="copyHash('${s.sha256}', this)">${s.sha256.slice(0, 16)}…</span>
+        </div>
+        ${badge}
+      </div>`;
+  }).join("");
+}
+
+async function copyHash(full, el) {
+  try {
+    await navigator.clipboard.writeText(full);
+    const prev = el.innerText;
+    el.innerText = "복사됨!";
+    setTimeout(() => { el.innerText = prev; }, 1200);
+  } catch (e) {}
+}
+
+function renderAll(data) {
+  STATS = data;
+  const s = data.summary;
+  document.getElementById("meta-base").textContent = "기준일: " + s.base_date;
+  document.getElementById("meta-updated").textContent = "갱신: " + data.updated_at_kst;
+  document.getElementById("meta-seed").textContent = "출발 원금: " + fmtUsd(data.seed_usd);
+
+  const retEl = document.getElementById("k-ret");
+  retEl.textContent = fmtPct(s.ret_post_pct);
+  retEl.className = "k-val " + (s.ret_post_pct >= 0 ? "pos" : "neg");
+  document.getElementById("k-ret-pre").textContent = "순수 매매: " + fmtPct(s.ret_pre_pct);
+
+  const mddEl = document.getElementById("k-mdd");
+  mddEl.textContent = Number(s.mdd_pct).toFixed(2) + "%";
+  mddEl.className = "k-val " + (s.mdd_pct < 0 ? "neg" : "");
+  document.getElementById("k-dd").textContent = "현재 낙폭: " + Number(s.dd_pct).toFixed(2) + "%";
+
+  document.getElementById("k-days").textContent = s.day_num + "일차";
+  document.getElementById("k-start").textContent = "시작일: " + data.start_date;
+
+  document.getElementById("k-seals").textContent = "✅ " + s.seals_confirmed + "건";
+  document.getElementById("k-seals-sub").textContent = `전체 ${s.seals_total}건 · 대기 ${s.seals_pending}건`;
+
+  document.getElementById("s-eq").textContent = fmtUsd(s.equity_usd);
+  document.getElementById("s-rp").textContent = fmtUsd(s.cum_rp_usd);
+  document.getElementById("s-ord").textContent = s.order_count + "건";
+  const holdEl = document.getElementById("s-hold");
+  if (s.holdings && s.holdings.length) {
+    holdEl.innerHTML = s.holdings.map(t => `<span class="ticker">${t}</span>`).join(" ");
+  } else {
+    holdEl.innerHTML = `<span class="ticker cash">전액 현금 · 외화RP</span>`;
+  }
+
+  renderCharts("ALL");
+  renderHeatmap(data.monthly);
+  renderSeals(data.seals);
+}
+
+document.getElementById("range-filters").addEventListener("click", (ev) => {
+  const btn = ev.target.closest(".fbtn");
+  if (!btn || !STATS) return;
+  document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCharts(btn.dataset.range);
+});
+
+fetch("./public_stats.json?t=" + Date.now())
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(renderAll)
+  .catch(err => {
+    const box = document.getElementById("err");
+    box.style.display = "block";
+    box.textContent = "성적표 데이터를 불러오지 못했습니다 (" + err.message + "). 잠시 후 새로고침해 주세요.";
+  });
+</script>
+</body>
+</html>
