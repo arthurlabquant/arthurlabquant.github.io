@@ -1,21 +1,24 @@
 {
   "schema_version": "1.0",
-  "updated_at_kst": "2026-12-14 18:30 KST",
+  "updated_at_kst": "2026-12-15 06:42 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
-    "base_date": "2026-12-11",
-    "day_num": 10,
-    "equity_usd": 10179.89,
-    "ret_post_pct": 1.8,
+    "base_date": "2026-12-14",
+    "day_num": 13,
+    "equity_usd": 10182.66,
+    "ret_post_pct": 1.83,
     "ret_pre_pct": 1.74,
-    "dd_pct": -0.02,
-    "mdd_pct": -0.02,
-    "cum_rp_usd": 8.1,
-    "holdings": [],
+    "dd_pct": 0.0,
+    "mdd_pct": 0.0,
+    "cum_rp_usd": 8.77,
+    "holdings": [
+      "SOXL",
+      "TQQQ"
+    ],
     "order_count": 2,
-    "seals_total": 23,
-    "seals_confirmed": 22,
+    "seals_total": 24,
+    "seals_confirmed": 23,
     "seals_pending": 1
   },
   "daily": [
@@ -99,13 +102,30 @@
     {
       "date": "2026-12-11",
       "day_num": 10,
-      "equity_usd": 10179.89,
+      "equity_usd": 10180.0,
       "ret_post_pct": 1.8,
       "ret_pre_pct": 1.74,
-      "dd_pct": -0.02,
-      "cum_rp_usd": 8.1,
-      "holdings": [],
+      "dd_pct": 0.0,
+      "cum_rp_usd": 6.0,
+      "holdings": [
+        "SOXL",
+        "TQQQ"
+      ],
       "order_count": 4
+    },
+    {
+      "date": "2026-12-14",
+      "day_num": 13,
+      "equity_usd": 10182.66,
+      "ret_post_pct": 1.83,
+      "ret_pre_pct": 1.74,
+      "dd_pct": 0.0,
+      "cum_rp_usd": 8.77,
+      "holdings": [
+        "SOXL",
+        "TQQQ"
+      ],
+      "order_count": 2
     }
   ],
   "monthly": [
@@ -113,17 +133,23 @@
       "ym": "2026-12",
       "year": 2026,
       "month": 12,
-      "ret_post_pct": 1.8,
+      "ret_post_pct": 1.83,
       "ret_pre_pct": 1.74,
-      "end_equity_usd": 10179.89
+      "end_equity_usd": 10182.66
     }
   ],
   "seals": [
     {
       "date": "2026-12-14",
+      "kind": "result",
+      "sha256": "31fd7bb8871abefe75b421dc70706616c6e278e28efc81099143c443676838f9",
+      "status": "PENDING"
+    },
+    {
+      "date": "2026-12-14",
       "kind": "orders",
       "sha256": "ea46d4e1615fdd431af2b906f7dacc9799a82bb84d332b5027c05687efa6ab6c",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-12",
