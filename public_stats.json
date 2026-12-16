@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_kst": "2026-12-16 18:30 KST",
+  "updated_at_kst": "2026-12-16 21:09 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
@@ -17,8 +17,8 @@
       "TQQQ"
     ],
     "order_count": 2,
-    "seals_total": 28,
-    "seals_confirmed": 27,
+    "seals_total": 30,
+    "seals_confirmed": 29,
     "seals_pending": 1
   },
   "daily": [
@@ -157,6 +157,18 @@
       "date": "2026-12-16",
       "kind": "orders",
       "sha256": "c3e7cc194765758ed059db05100ce8e32e6e0e010bedbd8edc8e98c9a2ae6189",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "orders",
+      "sha256": "616383277ac80011f2009cbc924153e33af268094d51471a93428532342d69f8",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "capture",
+      "sha256": "1dc8d3b643315940dd318b435f01e79e312a82f84c63de06f01f169956decd05",
       "status": "PENDING"
     },
     {
