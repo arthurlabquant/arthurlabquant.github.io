@@ -1,24 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at_kst": "2026-12-16 21:09 KST",
+  "updated_at_kst": "2026-12-17 06:20 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
-    "base_date": "2026-12-15",
-    "day_num": 14,
-    "equity_usd": 10157.31,
-    "ret_post_pct": 1.57,
-    "ret_pre_pct": 1.49,
-    "dd_pct": -0.26,
+    "base_date": "2026-12-16",
+    "day_num": 15,
+    "equity_usd": 10427.98,
+    "ret_post_pct": 4.28,
+    "ret_pre_pct": 4.19,
+    "dd_pct": 0.0,
     "mdd_pct": -0.26,
     "cum_rp_usd": 8.77,
-    "holdings": [
-      "SOXL",
-      "TQQQ"
-    ],
+    "holdings": [],
     "order_count": 2,
-    "seals_total": 30,
-    "seals_confirmed": 29,
+    "seals_total": 31,
+    "seals_confirmed": 30,
     "seals_pending": 1
   },
   "daily": [
@@ -130,16 +127,27 @@
     {
       "date": "2026-12-15",
       "day_num": 14,
-      "equity_usd": 10157.31,
+      "equity_usd": 10157.0,
       "ret_post_pct": 1.57,
       "ret_pre_pct": 1.49,
       "dd_pct": -0.26,
-      "cum_rp_usd": 8.77,
+      "cum_rp_usd": 8.0,
       "holdings": [
         "SOXL",
         "TQQQ"
       ],
       "order_count": 4
+    },
+    {
+      "date": "2026-12-16",
+      "day_num": 15,
+      "equity_usd": 10427.98,
+      "ret_post_pct": 4.28,
+      "ret_pre_pct": 4.19,
+      "dd_pct": 0.0,
+      "cum_rp_usd": 8.77,
+      "holdings": [],
+      "order_count": 2
     }
   ],
   "monthly": [
@@ -147,12 +155,18 @@
       "ym": "2026-12",
       "year": 2026,
       "month": 12,
-      "ret_post_pct": 1.57,
-      "ret_pre_pct": 1.49,
-      "end_equity_usd": 10157.31
+      "ret_post_pct": 4.28,
+      "ret_pre_pct": 4.19,
+      "end_equity_usd": 10427.98
     }
   ],
   "seals": [
+    {
+      "date": "2026-12-16",
+      "kind": "result",
+      "sha256": "243802b608ef820542119dceede1bb1fc32eea690fe5f6abad965c454f278d9b",
+      "status": "PENDING"
+    },
     {
       "date": "2026-12-16",
       "kind": "orders",
@@ -169,7 +183,7 @@
       "date": "2026-12-16",
       "kind": "capture",
       "sha256": "1dc8d3b643315940dd318b435f01e79e312a82f84c63de06f01f169956decd05",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-15",
