@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at_kst": "2026-12-16 06:37 KST",
+  "updated_at_kst": "2026-12-16 18:30 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
@@ -16,9 +16,9 @@
       "SOXL",
       "TQQQ"
     ],
-    "order_count": 4,
-    "seals_total": 27,
-    "seals_confirmed": 26,
+    "order_count": 2,
+    "seals_total": 28,
+    "seals_confirmed": 27,
     "seals_pending": 1
   },
   "daily": [
@@ -154,10 +154,16 @@
   ],
   "seals": [
     {
+      "date": "2026-12-16",
+      "kind": "orders",
+      "sha256": "c3e7cc194765758ed059db05100ce8e32e6e0e010bedbd8edc8e98c9a2ae6189",
+      "status": "PENDING"
+    },
+    {
       "date": "2026-12-15",
       "kind": "result",
       "sha256": "b5b522ee55e7245d609a41970430e6f623b12516b7294f13437465c15ff567eb",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-15",
