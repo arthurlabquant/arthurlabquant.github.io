@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0",
-  "updated_at_kst": "2026-12-18 00:32 KST",
+  "updated_at_kst": "2026-12-18 06:19 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
-    "base_date": "2026-12-16",
-    "day_num": 15,
-    "equity_usd": 10427.98,
-    "ret_post_pct": 4.28,
+    "base_date": "2026-12-17",
+    "day_num": 16,
+    "equity_usd": 10429.24,
+    "ret_post_pct": 4.29,
     "ret_pre_pct": 4.19,
-    "dd_pct": -0.01,
+    "dd_pct": 0.0,
     "mdd_pct": -0.26,
     "cum_rp_usd": 10.03,
     "holdings": [],
     "order_count": 1,
-    "seals_total": 33,
+    "seals_total": 34,
     "seals_confirmed": 33,
-    "seals_pending": 0
+    "seals_pending": 1
   },
   "daily": [
     {
@@ -141,13 +141,27 @@
     {
       "date": "2026-12-16",
       "day_num": 15,
-      "equity_usd": 10427.98,
+      "equity_usd": 10428.0,
       "ret_post_pct": 4.28,
       "ret_pre_pct": 4.19,
-      "dd_pct": -0.01,
+      "dd_pct": 0.0,
+      "cum_rp_usd": 9.0,
+      "holdings": [
+        "SOXL",
+        "TQQQ"
+      ],
+      "order_count": 2
+    },
+    {
+      "date": "2026-12-17",
+      "day_num": 16,
+      "equity_usd": 10429.24,
+      "ret_post_pct": 4.29,
+      "ret_pre_pct": 4.19,
+      "dd_pct": 0.0,
       "cum_rp_usd": 10.03,
       "holdings": [],
-      "order_count": 2
+      "order_count": 1
     }
   ],
   "monthly": [
@@ -155,12 +169,18 @@
       "ym": "2026-12",
       "year": 2026,
       "month": 12,
-      "ret_post_pct": 4.28,
+      "ret_post_pct": 4.29,
       "ret_pre_pct": 4.19,
-      "end_equity_usd": 10427.98
+      "end_equity_usd": 10429.24
     }
   ],
   "seals": [
+    {
+      "date": "2026-12-17",
+      "kind": "result",
+      "sha256": "91d50b1f65f2bafdf40aa36c2ddb85c531e41c4b0c6bea24701f624963edbf27",
+      "status": "PENDING"
+    },
     {
       "date": "2026-12-17",
       "kind": "orders",
