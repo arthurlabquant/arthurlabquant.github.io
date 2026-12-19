@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_kst": "2026-12-19 06:20 KST",
+  "updated_at_kst": "2026-12-19 10:02 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
@@ -17,9 +17,9 @@
     "cum_rp_usd": 11.4,
     "holdings": [],
     "order_count": 1,
-    "seals_total": 35,
+    "seals_total": 36,
     "seals_confirmed": 35,
-    "seals_pending": 0,
+    "seals_pending": 1,
     "spy_ret_pct": -1.55,
     "qqq_ret_pct": 1.75,
     "alpha_spy_pct": 5.86,
@@ -338,6 +338,12 @@
     }
   ],
   "seals": [
+    {
+      "date": "2026-12-19",
+      "kind": "capture",
+      "sha256": "d65b39b3071ce86c6ca08cc51d2b38423d6498dcca12454606c57cb1e441c53d",
+      "status": "PENDING"
+    },
     {
       "date": "2026-12-18",
       "kind": "capture",
