@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_kst": "2026-12-19 10:02 KST",
+  "updated_at_kst": "2026-12-20 10:00 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
@@ -18,11 +18,11 @@
     "holdings": [],
     "order_count": 1,
     "seals_total": 36,
-    "seals_confirmed": 35,
-    "seals_pending": 1,
-    "spy_ret_pct": -1.55,
+    "seals_confirmed": 36,
+    "seals_pending": 0,
+    "spy_ret_pct": -1.23,
     "qqq_ret_pct": 1.75,
-    "alpha_spy_pct": 5.86,
+    "alpha_spy_pct": 5.54,
     "alpha_qqq_pct": 2.56
   },
   "trade_stats": {
@@ -312,7 +312,7 @@
       "daily_pnl_usd": 1.61,
       "daily_ret_pct": 0.02,
       "in_market": false,
-      "spy_ret_pct": -1.55,
+      "spy_ret_pct": -1.23,
       "qqq_ret_pct": 1.75
     }
   ],
@@ -342,7 +342,7 @@
       "date": "2026-12-19",
       "kind": "capture",
       "sha256": "d65b39b3071ce86c6ca08cc51d2b38423d6498dcca12454606c57cb1e441c53d",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-18",
