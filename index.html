@@ -156,6 +156,40 @@
     font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
 
+  details.seal-panel { padding: 0; overflow: hidden; }
+  details.seal-panel > summary.seal-summary {
+    list-style: none; cursor: pointer; user-select: none;
+    padding: 15px 14px; margin-bottom: 0;
+    transition: background-color 0.15s ease;
+  }
+  details.seal-panel > summary.seal-summary::-webkit-details-marker { display: none; }
+  details.seal-panel > summary.seal-summary:focus { outline: none; }
+  details.seal-panel > summary.seal-summary:focus-visible {
+    outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 14px;
+  }
+  details.seal-panel > summary.seal-summary:hover { background: #f8fafc; }
+  details.seal-panel[open] > summary.seal-summary { border-bottom: 1px solid var(--border); }
+  .seal-summary-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .seal-open-note { display: none; }
+  details.seal-panel[open] .seal-open-note { display: inline; }
+  .seal-toggle-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 700; color: #334155;
+    background: #f1f5f9; border: 1px solid #e2e8f0;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  details.seal-panel > summary.seal-summary:hover .seal-toggle-pill {
+    background: #e2e8f0; border-color: #cbd5e1; color: #0f172a;
+  }
+  .seal-toggle-pill .txt-open { display: none; }
+  details.seal-panel[open] .seal-toggle-pill .txt-closed { display: none; }
+  details.seal-panel[open] .seal-toggle-pill .txt-open { display: inline; }
+  .seal-chevron {
+    display: inline-block; font-size: 11px; line-height: 1;
+    transition: transform 0.18s ease;
+  }
+  details.seal-panel[open] .seal-chevron { transform: rotate(180deg); }
+  .seal-body { padding: 12px 14px 16px; }
   .seal-list { display: flex; flex-direction: column; gap: 8px; }
   .seal-row {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -308,21 +342,30 @@
     <div class="table-wrap" id="heatmap-wrap"></div>
   </section>
 
-  <section class="panel">
-    <div class="panel-head">
+  <details class="panel seal-panel" id="seal-panel">
+    <summary class="panel-head seal-summary">
       <h2 class="panel-title">최근 비트코인 시간도장(OTS) 봉인 기록</h2>
-      <span class="panel-note">해시 클릭 시 전체 SHA-256 복사</span>
+      <span class="seal-summary-right">
+        <span class="panel-note seal-open-note">해시 클릭 시 전체 SHA-256 복사</span>
+        <span class="seal-toggle-pill">
+          <span class="txt-closed" id="seal-toggle-closed">기록 펼치기</span>
+          <span class="txt-open">접기</span>
+          <span class="seal-chevron" aria-hidden="true">▾</span>
+        </span>
+      </span>
+    </summary>
+    <div class="seal-body">
+      <div class="seal-list" id="seal-list"></div>
+      <details class="ots-guide">
+        <summary>비트코인 시간도장(OpenTimestamps)이 왜 사후 조작을 막아주나요?</summary>
+        <p>
+          1) 매일 장마감 직후 주문표·체결결과·잔고 기록의 SHA-256 디지털 지문(해시)을 생성해 비트코인 블록체인에 영구 각인합니다.<br>
+          2) 사후에 단 1원·1글자라도 수정하면 해시가 완전히 달라져 블록체인 기록과 일치하지 않게 됩니다.<br>
+          3) 따라서 좋은 날만 골라 올리거나 과거 손실을 지우는 것이 수학적으로 불가능합니다.
+        </p>
+      </details>
     </div>
-    <div class="seal-list" id="seal-list"></div>
-    <details class="ots-guide">
-      <summary>비트코인 시간도장(OpenTimestamps)이 왜 사후 조작을 막아주나요?</summary>
-      <p>
-        1) 매일 장마감 직후 주문표·체결결과·잔고 기록의 SHA-256 디지털 지문(해시)을 생성해 비트코인 블록체인에 영구 각인합니다.<br>
-        2) 사후에 단 1원·1글자라도 수정하면 해시가 완전히 달라져 블록체인 기록과 일치하지 않게 됩니다.<br>
-        3) 따라서 좋은 날만 골라 올리거나 과거 손실을 지우는 것이 수학적으로 불가능합니다.
-      </p>
-    </details>
-  </section>
+  </details>
 
   <footer>
     <div class="disclaimer-title">개인 기록 안내 및 유의사항</div>
@@ -623,11 +666,15 @@ function renderYearlyAndHeatmap(yearly, monthly) {
 
 function renderSeals(seals) {
   const box = document.getElementById("seal-list");
+  const closedLbl = document.getElementById("seal-toggle-closed");
   if (!seals || !seals.length) {
+    if (closedLbl) closedLbl.textContent = "기록 펼치기";
     box.innerHTML = `<div style="font-size:13px;color:#6b7280;">아직 표시할 봉인 기록이 없습니다.</div>`;
     return;
   }
-  box.innerHTML = seals.slice(0, 20).map(s => {
+  const shown = seals.slice(0, 20);
+  if (closedLbl) closedLbl.textContent = `최근 ${shown.length}건 펼치기`;
+  box.innerHTML = shown.map(s => {
     const ok = s.status === "CONFIRMED";
     const badge = ok ? `<span class="badge-ok">✅ CONFIRMED</span>` : `<span class="badge-wait">⏳ PENDING</span>`;
     return `<div class="seal-row">
