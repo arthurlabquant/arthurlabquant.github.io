@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_kst": "2026-12-21 08:36 KST",
+  "updated_at_kst": "2026-12-21 18:30 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
@@ -12,9 +12,9 @@
     "latest_daily_ret_pct": 0.02,
     "ret_post_pct": 4.31,
     "ret_pre_pct": 4.19,
-    "dd_pct": 0.0,
+    "dd_pct": -0.01,
     "mdd_pct": -0.26,
-    "cum_rp_usd": 11.4,
+    "cum_rp_usd": 12.91,
     "holdings": [],
     "order_count": 1,
     "seals_total": 36,
@@ -61,7 +61,7 @@
     "time_in_market_pct": 45.5,
     "cash_ratio_pct": 54.5,
     "max_dd_duration_days": 1,
-    "current_dd_duration_days": 0,
+    "current_dd_duration_days": 1,
     "stats_ready": false,
     "min_days_for_stats": 30,
     "cagr_pct": null,
@@ -92,8 +92,8 @@
     ],
     "by_source": {
       "realized_trading_usd": 419.21,
-      "rp_interest_usd": 11.4,
-      "unrealized_and_other_usd": 0.0
+      "rp_interest_usd": 12.91,
+      "unrealized_and_other_usd": -1.51
     }
   },
   "daily": [
@@ -304,8 +304,8 @@
       "equity_usd": 10430.61,
       "ret_post_pct": 4.31,
       "ret_pre_pct": 4.19,
-      "dd_pct": 0.0,
-      "cum_rp_usd": 11.4,
+      "dd_pct": -0.01,
+      "cum_rp_usd": 12.91,
       "holdings": [],
       "order_count": 0,
       "cum_pnl_usd": 430.61,
