@@ -1,29 +1,31 @@
 {
   "schema_version": "2.0",
-  "updated_at_kst": "2026-12-24 18:30 KST",
+  "updated_at_kst": "2026-12-25 03:19 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
-    "base_date": "2026-12-23",
-    "day_num": 22,
-    "equity_usd": 10433.68,
-    "cum_pnl_usd": 433.68,
-    "latest_daily_pnl_usd": 4.68,
-    "latest_daily_ret_pct": 0.05,
+    "base_date": "2026-12-24",
+    "day_num": 23,
+    "equity_usd": 10434.46,
+    "cum_pnl_usd": 434.46,
+    "latest_daily_pnl_usd": 0.46,
+    "latest_daily_ret_pct": 0.0,
     "ret_post_pct": 4.34,
     "ret_pre_pct": 4.19,
-    "dd_pct": -0.01,
+    "dd_pct": 0.0,
     "mdd_pct": -0.26,
     "cum_rp_usd": 15.25,
-    "holdings": [],
+    "holdings": [
+      "SOXL"
+    ],
     "order_count": 2,
-    "seals_total": 43,
-    "seals_confirmed": 41,
-    "seals_pending": 2,
-    "spy_ret_pct": -0.27,
-    "qqq_ret_pct": 1.83,
-    "alpha_spy_pct": 4.61,
-    "alpha_qqq_pct": 2.51
+    "seals_total": 44,
+    "seals_confirmed": 43,
+    "seals_pending": 1,
+    "spy_ret_pct": 0.51,
+    "qqq_ret_pct": 2.37,
+    "alpha_spy_pct": 3.83,
+    "alpha_qqq_pct": 1.97
   },
   "trade_stats": {
     "total_trades": 6,
@@ -43,11 +45,11 @@
     "current_streak_count": 6
   },
   "risk_metrics": {
-    "trading_days": 11,
-    "positive_days": 10,
+    "trading_days": 12,
+    "positive_days": 11,
     "negative_days": 1,
     "flat_days": 0,
-    "day_win_rate_pct": 90.9,
+    "day_win_rate_pct": 91.7,
     "best_day": {
       "date": "2026-12-16",
       "pnl_usd": 271.0,
@@ -58,10 +60,10 @@
       "pnl_usd": -26.0,
       "ret_pct": -0.26
     },
-    "time_in_market_pct": 45.5,
-    "cash_ratio_pct": 54.5,
-    "max_dd_duration_days": 6,
-    "current_dd_duration_days": 6,
+    "time_in_market_pct": 50.0,
+    "cash_ratio_pct": 50.0,
+    "max_dd_duration_days": 1,
+    "current_dd_duration_days": 0,
     "stats_ready": false,
     "min_days_for_stats": 30,
     "cagr_pct": null,
@@ -93,7 +95,7 @@
     "by_source": {
       "realized_trading_usd": 419.21,
       "rp_interest_usd": 15.25,
-      "unrealized_and_other_usd": -0.78
+      "unrealized_and_other_usd": 0.0
     }
   },
   "daily": [
@@ -301,19 +303,38 @@
     {
       "date": "2026-12-23",
       "day_num": 22,
-      "equity_usd": 10433.68,
+      "equity_usd": 10434.0,
       "ret_post_pct": 4.34,
       "ret_pre_pct": 4.19,
-      "dd_pct": -0.01,
-      "cum_rp_usd": 15.25,
+      "dd_pct": 0.0,
+      "cum_rp_usd": 15.0,
       "holdings": [],
       "order_count": 2,
-      "cum_pnl_usd": 433.68,
-      "daily_pnl_usd": 4.68,
+      "cum_pnl_usd": 434.0,
+      "daily_pnl_usd": 5.0,
       "daily_ret_pct": 0.05,
       "in_market": false,
       "spy_ret_pct": -0.27,
       "qqq_ret_pct": 1.83
+    },
+    {
+      "date": "2026-12-24",
+      "day_num": 23,
+      "equity_usd": 10434.46,
+      "ret_post_pct": 4.34,
+      "ret_pre_pct": 4.19,
+      "dd_pct": 0.0,
+      "cum_rp_usd": 15.25,
+      "holdings": [
+        "SOXL"
+      ],
+      "order_count": 2,
+      "cum_pnl_usd": 434.46,
+      "daily_pnl_usd": 0.46,
+      "daily_ret_pct": 0.0,
+      "in_market": true,
+      "spy_ret_pct": 0.51,
+      "qqq_ret_pct": 2.37
     }
   ],
   "monthly": [
@@ -323,14 +344,14 @@
       "month": 12,
       "ret_post_pct": 4.34,
       "ret_pre_pct": 4.19,
-      "end_equity_usd": 10433.68
+      "end_equity_usd": 10434.46
     }
   ],
   "yearly": [
     {
       "year": 2026,
       "ret_post_pct": 4.34,
-      "pnl_usd": 433.68,
+      "pnl_usd": 434.46,
       "mdd_pct": -0.26,
       "trades": 6,
       "wins": 6,
@@ -340,15 +361,21 @@
   "seals": [
     {
       "date": "2026-12-24",
+      "kind": "result",
+      "sha256": "70718d4e4c01f8b5c49a14dc8d59caf0fcc1ff1b99a19d19e70783ae828eba54",
+      "status": "PENDING"
+    },
+    {
+      "date": "2026-12-24",
       "kind": "orders",
       "sha256": "c9138ee85ad22d98f676dd35c36f2fff34147fbeb39d02ca75004b90aa701392",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-24",
       "kind": "capture",
       "sha256": "2a9112b02fc7dd8abc91222c59756bab770d549a04a3785c15ddbd854c1c7ebc",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-23",
