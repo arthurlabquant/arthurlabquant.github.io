@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_kst": "2026-12-24 06:19 KST",
+  "updated_at_kst": "2026-12-24 18:30 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
@@ -12,14 +12,14 @@
     "latest_daily_ret_pct": 0.05,
     "ret_post_pct": 4.34,
     "ret_pre_pct": 4.19,
-    "dd_pct": 0.0,
+    "dd_pct": -0.01,
     "mdd_pct": -0.26,
-    "cum_rp_usd": 14.47,
+    "cum_rp_usd": 15.25,
     "holdings": [],
     "order_count": 2,
-    "seals_total": 41,
-    "seals_confirmed": 40,
-    "seals_pending": 1,
+    "seals_total": 43,
+    "seals_confirmed": 41,
+    "seals_pending": 2,
     "spy_ret_pct": -0.27,
     "qqq_ret_pct": 1.83,
     "alpha_spy_pct": 4.61,
@@ -60,8 +60,8 @@
     },
     "time_in_market_pct": 45.5,
     "cash_ratio_pct": 54.5,
-    "max_dd_duration_days": 1,
-    "current_dd_duration_days": 0,
+    "max_dd_duration_days": 6,
+    "current_dd_duration_days": 6,
     "stats_ready": false,
     "min_days_for_stats": 30,
     "cagr_pct": null,
@@ -92,8 +92,8 @@
     ],
     "by_source": {
       "realized_trading_usd": 419.21,
-      "rp_interest_usd": 14.47,
-      "unrealized_and_other_usd": 0.0
+      "rp_interest_usd": 15.25,
+      "unrealized_and_other_usd": -0.78
     }
   },
   "daily": [
@@ -304,8 +304,8 @@
       "equity_usd": 10433.68,
       "ret_post_pct": 4.34,
       "ret_pre_pct": 4.19,
-      "dd_pct": 0.0,
-      "cum_rp_usd": 14.47,
+      "dd_pct": -0.01,
+      "cum_rp_usd": 15.25,
       "holdings": [],
       "order_count": 2,
       "cum_pnl_usd": 433.68,
@@ -339,10 +339,22 @@
   ],
   "seals": [
     {
+      "date": "2026-12-24",
+      "kind": "orders",
+      "sha256": "c9138ee85ad22d98f676dd35c36f2fff34147fbeb39d02ca75004b90aa701392",
+      "status": "PENDING"
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "capture",
+      "sha256": "2a9112b02fc7dd8abc91222c59756bab770d549a04a3785c15ddbd854c1c7ebc",
+      "status": "PENDING"
+    },
+    {
       "date": "2026-12-23",
       "kind": "result",
       "sha256": "6b23a1401f71476666a46a5e2e781f2101476a1e1b2aa027479095b0359a7e48",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-23",
