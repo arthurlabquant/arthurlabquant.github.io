@@ -1,32 +1,32 @@
 {
   "schema_version": "2.0",
-  "updated_at_kst": "2026-12-30 18:30 KST",
+  "updated_at_kst": "2026-12-31 06:19 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
-    "base_date": "2026-12-29",
-    "day_num": 28,
-    "equity_usd": 10417.73,
-    "cum_pnl_usd": 417.73,
-    "latest_daily_pnl_usd": -31.27,
-    "latest_daily_ret_pct": -0.3,
-    "ret_post_pct": 4.18,
-    "ret_pre_pct": 3.99,
-    "dd_pct": -0.3,
-    "mdd_pct": -0.3,
+    "base_date": "2026-12-30",
+    "day_num": 29,
+    "equity_usd": 10354.95,
+    "cum_pnl_usd": 354.95,
+    "latest_daily_pnl_usd": -63.05,
+    "latest_daily_ret_pct": -0.6,
+    "ret_post_pct": 3.55,
+    "ret_pre_pct": 3.35,
+    "dd_pct": -0.9,
+    "mdd_pct": -0.9,
     "cum_rp_usd": 19.67,
     "holdings": [
       "SOXL",
       "TQQQ"
     ],
     "order_count": 4,
-    "seals_total": 52,
-    "seals_confirmed": 50,
-    "seals_pending": 2,
-    "spy_ret_pct": -0.03,
-    "qqq_ret_pct": 1.45,
-    "alpha_spy_pct": 4.21,
-    "alpha_qqq_pct": 2.73
+    "seals_total": 53,
+    "seals_confirmed": 52,
+    "seals_pending": 1,
+    "spy_ret_pct": -0.91,
+    "qqq_ret_pct": 0.68,
+    "alpha_spy_pct": 4.46,
+    "alpha_qqq_pct": 2.87
   },
   "trade_stats": {
     "total_trades": 6,
@@ -46,25 +46,25 @@
     "current_streak_count": 6
   },
   "risk_metrics": {
-    "trading_days": 14,
+    "trading_days": 15,
     "positive_days": 11,
-    "negative_days": 2,
+    "negative_days": 3,
     "flat_days": 1,
-    "day_win_rate_pct": 78.6,
+    "day_win_rate_pct": 73.3,
     "best_day": {
       "date": "2026-12-16",
       "pnl_usd": 271.0,
       "ret_pct": 2.67
     },
     "worst_day": {
-      "date": "2026-12-29",
-      "pnl_usd": -31.27,
-      "ret_pct": -0.3
+      "date": "2026-12-30",
+      "pnl_usd": -63.05,
+      "ret_pct": -0.6
     },
-    "time_in_market_pct": 57.1,
-    "cash_ratio_pct": 42.9,
-    "max_dd_duration_days": 1,
-    "current_dd_duration_days": 1,
+    "time_in_market_pct": 60.0,
+    "cash_ratio_pct": 40.0,
+    "max_dd_duration_days": 2,
+    "current_dd_duration_days": 2,
     "stats_ready": false,
     "min_days_for_stats": 30,
     "cagr_pct": null,
@@ -72,7 +72,7 @@
     "sharpe": null,
     "sortino": null,
     "calmar": null,
-    "recovery_factor": 13.93
+    "recovery_factor": 3.94
   },
   "attribution": {
     "by_ticker": [
@@ -96,7 +96,7 @@
     "by_source": {
       "realized_trading_usd": 419.21,
       "rp_interest_usd": 19.67,
-      "unrealized_and_other_usd": -21.15
+      "unrealized_and_other_usd": -83.93
     }
   },
   "daily": [
@@ -359,22 +359,42 @@
     {
       "date": "2026-12-29",
       "day_num": 28,
-      "equity_usd": 10417.73,
+      "equity_usd": 10418.0,
       "ret_post_pct": 4.18,
       "ret_pre_pct": 3.99,
       "dd_pct": -0.3,
-      "cum_rp_usd": 19.67,
+      "cum_rp_usd": 19.0,
       "holdings": [
         "SOXL",
         "TQQQ"
       ],
       "order_count": 3,
-      "cum_pnl_usd": 417.73,
-      "daily_pnl_usd": -31.27,
+      "cum_pnl_usd": 418.0,
+      "daily_pnl_usd": -31.0,
       "daily_ret_pct": -0.3,
       "in_market": true,
       "spy_ret_pct": -0.03,
       "qqq_ret_pct": 1.45
+    },
+    {
+      "date": "2026-12-30",
+      "day_num": 29,
+      "equity_usd": 10354.95,
+      "ret_post_pct": 3.55,
+      "ret_pre_pct": 3.35,
+      "dd_pct": -0.9,
+      "cum_rp_usd": 19.67,
+      "holdings": [
+        "SOXL",
+        "TQQQ"
+      ],
+      "order_count": 4,
+      "cum_pnl_usd": 354.95,
+      "daily_pnl_usd": -63.05,
+      "daily_ret_pct": -0.6,
+      "in_market": true,
+      "spy_ret_pct": -0.91,
+      "qqq_ret_pct": 0.68
     }
   ],
   "monthly": [
@@ -382,17 +402,17 @@
       "ym": "2026-12",
       "year": 2026,
       "month": 12,
-      "ret_post_pct": 4.18,
-      "ret_pre_pct": 3.99,
-      "end_equity_usd": 10417.73
+      "ret_post_pct": 3.55,
+      "ret_pre_pct": 3.35,
+      "end_equity_usd": 10354.95
     }
   ],
   "yearly": [
     {
       "year": 2026,
-      "ret_post_pct": 4.18,
-      "pnl_usd": 417.73,
-      "mdd_pct": -0.3,
+      "ret_post_pct": 3.55,
+      "pnl_usd": 354.95,
+      "mdd_pct": -0.9,
       "trades": 6,
       "wins": 6,
       "win_rate_pct": 100.0
@@ -401,15 +421,21 @@
   "seals": [
     {
       "date": "2026-12-30",
+      "kind": "result",
+      "sha256": "6c5227737a7b6b112c5dc5a40b81ff73a05ba0c6910371a4b8a3300d9d53f09e",
+      "status": "PENDING"
+    },
+    {
+      "date": "2026-12-30",
       "kind": "orders",
       "sha256": "593b7247d1017a481b12da5981f7d73bd336900f16ff0c46e77cb3606ba693f7",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-30",
       "kind": "capture",
       "sha256": "986906209abda66efab55f94337b84f9d2be322b154fac0c4bb5269efdb72227",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-29",
