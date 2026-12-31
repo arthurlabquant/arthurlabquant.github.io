@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_kst": "2027-01-01 06:19 KST",
+  "updated_at_kst": "2027-01-01 07:40 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
@@ -23,9 +23,9 @@
     "seals_total": 55,
     "seals_confirmed": 54,
     "seals_pending": 1,
-    "spy_ret_pct": -1.78,
+    "spy_ret_pct": -1.77,
     "qqq_ret_pct": -0.39,
-    "alpha_spy_pct": 4.21,
+    "alpha_spy_pct": 4.2,
     "alpha_qqq_pct": 2.82
   },
   "trade_stats": {
@@ -413,7 +413,7 @@
       "daily_pnl_usd": -112.35,
       "daily_ret_pct": -1.08,
       "in_market": true,
-      "spy_ret_pct": -1.78,
+      "spy_ret_pct": -1.77,
       "qqq_ret_pct": -0.39
     }
   ],
