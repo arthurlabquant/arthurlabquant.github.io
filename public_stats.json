@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at_kst": "2026-12-31 06:19 KST",
+  "updated_at_kst": "2026-12-31 18:30 KST",
   "start_date": "2026-12-02",
   "seed_usd": 10000.0,
   "summary": {
@@ -14,18 +14,18 @@
     "ret_pre_pct": 3.35,
     "dd_pct": -0.9,
     "mdd_pct": -0.9,
-    "cum_rp_usd": 19.67,
+    "cum_rp_usd": 20.32,
     "holdings": [
       "SOXL",
       "TQQQ"
     ],
     "order_count": 4,
-    "seals_total": 53,
-    "seals_confirmed": 52,
+    "seals_total": 54,
+    "seals_confirmed": 53,
     "seals_pending": 1,
-    "spy_ret_pct": -0.91,
+    "spy_ret_pct": -0.93,
     "qqq_ret_pct": 0.68,
-    "alpha_spy_pct": 4.46,
+    "alpha_spy_pct": 4.48,
     "alpha_qqq_pct": 2.87
   },
   "trade_stats": {
@@ -95,8 +95,8 @@
     ],
     "by_source": {
       "realized_trading_usd": 419.21,
-      "rp_interest_usd": 19.67,
-      "unrealized_and_other_usd": -83.93
+      "rp_interest_usd": 20.32,
+      "unrealized_and_other_usd": -84.58
     }
   },
   "daily": [
@@ -383,7 +383,7 @@
       "ret_post_pct": 3.55,
       "ret_pre_pct": 3.35,
       "dd_pct": -0.9,
-      "cum_rp_usd": 19.67,
+      "cum_rp_usd": 20.32,
       "holdings": [
         "SOXL",
         "TQQQ"
@@ -393,7 +393,7 @@
       "daily_pnl_usd": -63.05,
       "daily_ret_pct": -0.6,
       "in_market": true,
-      "spy_ret_pct": -0.91,
+      "spy_ret_pct": -0.93,
       "qqq_ret_pct": 0.68
     }
   ],
@@ -420,10 +420,16 @@
   ],
   "seals": [
     {
+      "date": "2026-12-31",
+      "kind": "orders",
+      "sha256": "56ebf11842c14b6f6c5a197ec28e523471c4dc67eedb645007149a47b84eda05",
+      "status": "PENDING"
+    },
+    {
       "date": "2026-12-30",
       "kind": "result",
       "sha256": "6c5227737a7b6b112c5dc5a40b81ff73a05ba0c6910371a4b8a3300d9d53f09e",
-      "status": "PENDING"
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-12-30",
